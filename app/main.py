@@ -133,6 +133,10 @@ if 'cleaned_text' not in st.session_state:
 if 'extracted_fields' not in st.session_state:
     st.session_state.extracted_fields = None
 
+# Track current file to detect changes
+if 'current_filename' not in st.session_state:
+    st.session_state.current_filename = None
+
 
 # ============================================================================
 # HELPER FUNCTIONS
@@ -339,6 +343,17 @@ def main():
     )
     
     if uploaded_file is not None:
+        # Check if this is a new file (different from previously uploaded)
+        if st.session_state.current_filename != uploaded_file.name:
+            # Clear all cached results when new file is uploaded
+            st.session_state.raw_ocr_text = None
+            st.session_state.cleaned_text = None
+            st.session_state.extracted_fields = None
+            st.session_state.processed_results = None
+            st.session_state.processed_image = None
+            st.session_state.current_filename = uploaded_file.name
+            st.info(f"🔄 New file detected: {uploaded_file.name} - Previous cache cleared")
+        
         # Check file size
         file_size_mb = len(uploaded_file.getvalue()) / (1024 * 1024)
         

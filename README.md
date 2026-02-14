@@ -5,6 +5,12 @@
 ![Docker](https://img.shields.io/badge/Docker-Ready-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
+## 🚀 Live Demo
+
+**Try it now:** [https://sentra-idp.streamlit.app/](https://sentra-idp.streamlit.app/)
+
+> 💡 **Quick Start**: Upload any document (KTP, invoice, receipt) and extract custom fields with AI in seconds!
+
 ## 🎯 Overview
 
 **Sentra-IDP** is a production-ready Intelligent Document Processing system powered by AI. Extract custom fields from any document (KTP, invoices, receipts, etc.) using advanced OCR and Large Language Models.
