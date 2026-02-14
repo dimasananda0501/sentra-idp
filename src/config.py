@@ -16,15 +16,40 @@ PROJECT_ROOT = Path(__file__).parent.parent
 SRC_DIR = PROJECT_ROOT / "src"
 APP_DIR = PROJECT_ROOT / "app"
 
-# Tesseract OCR Path (Directly in project folder)
-TESSERACT_PATH = PROJECT_ROOT / "Tesseract-OCR" / "tesseract.exe"
+# Tesseract OCR Path
+# Auto-detect Tesseract based on OS
+import shutil
+import platform
+
+if platform.system() == "Windows":
+    # Windows: Check local installation first
+    TESSERACT_PATH = PROJECT_ROOT / "Tesseract-OCR" / "tesseract.exe"
+    if not TESSERACT_PATH.exists():
+        # Try system PATH
+        tesseract_cmd = shutil.which("tesseract")
+        if tesseract_cmd:
+            TESSERACT_PATH = Path(tesseract_cmd)
+else:
+    # Linux/Mac: Use system installation (for Streamlit Cloud)
+    tesseract_cmd = shutil.which("tesseract")
+    if tesseract_cmd:
+        TESSERACT_PATH = Path(tesseract_cmd)
+    else:
+        # Fallback to common Linux path
+        TESSERACT_PATH = Path("/usr/bin/tesseract")
 
 # Poppler Path (for PDF support)
-POPPLER_PATH = PROJECT_ROOT / "poppler" / "poppler-24.08.0" / "Library" / "bin"
-if POPPLER_PATH.exists():
-    # Add to PATH for pdf2image
-    import os
-    os.environ["PATH"] = str(POPPLER_PATH) + os.pathsep + os.environ.get("PATH", "")
+# On Linux (Streamlit Cloud), poppler-utils is installed via packages.txt and available in PATH
+# On Windows, we check for local installation
+if platform.system() == "Windows":
+    POPPLER_PATH = PROJECT_ROOT / "poppler" / "poppler-24.08.0" / "Library" / "bin"
+    if POPPLER_PATH.exists():
+        # Add to PATH for pdf2image on Windows
+        os.environ["PATH"] = str(POPPLER_PATH) + os.pathsep + os.environ.get("PATH", "")
+else:
+    # Linux/Mac: poppler-utils installed via apt (packages.txt)
+    # Already in system PATH, no configuration needed
+    POPPLER_PATH = None
 
 # ============================================================================
 # MODEL CONFIGURATION

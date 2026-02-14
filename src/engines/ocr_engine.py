@@ -110,8 +110,8 @@ class OCREngine(BaseEngine):
             
         except Exception as e:
             print(f"❌ Error in OCR processing: {e}")
-            print("Falling back to mock mode...")
-            return self._process_mock(image, **kwargs)
+            # Don't fallback to mock in production - raise the error
+            raise RuntimeError(f"OCR processing failed: {e}. Please ensure Tesseract is installed correctly.") from e
     
     def _process_mock(self, image: Image.Image, **kwargs) -> Dict[str, Any]:
         """

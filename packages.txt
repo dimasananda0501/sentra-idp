@@ -1,3 +1,6 @@
+tesseract-ocr
+tesseract-ocr-eng
+tesseract-ocr-ind
 poppler-utils
 ffmpeg
 libsm6
